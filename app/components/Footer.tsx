@@ -13,7 +13,6 @@ const navLinks = [
   { name: "Contact",      href: "#contact" },
 ];
 
-// ── Inline SVG social icons ──────────────────────────────────────────────────
 function IconInstagram() {
   return (
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -48,52 +47,43 @@ function IconWhatsapp() {
 }
 
 const socialLinks = [
-  { label: "Instagram", href: "https://www.instagram.com/itss.ruyaaa/",              Comp: IconInstagram },
-  { label: "LinkedIn",  href: "https://linkedin.com/in/taiyaba-fatma-52b02a3a5",     Comp: IconLinkedin },
-  { label: "GitHub",    href: "https://github.com/staiyaba3-bit",                    Comp: IconGithub },
-  { label: "WhatsApp",  href: "https://wa.me/916389578317",                          Comp: IconWhatsapp },
+  { label: "Instagram", href: "https://www.instagram.com/itss.ruyaaa/",           Comp: IconInstagram },
+  { label: "LinkedIn",  href: "https://linkedin.com/in/taiyaba-fatma-52b02a3a5",  Comp: IconLinkedin },
+  { label: "GitHub",    href: "https://github.com/staiyaba3-bit",                 Comp: IconGithub },
+  { label: "WhatsApp",  href: "https://wa.me/916389578317",                        Comp: IconWhatsapp },
 ];
 
 export default function Footer() {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
-    const handler = () => setShowTop(window.scrollY > 600);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
+    const h = () => setShowTop(window.scrollY > 600);
+    window.addEventListener("scroll", h, { passive: true });
+    return () => window.removeEventListener("scroll", h);
   }, []);
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
-
-  const handleNav = (href: string) =>
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+  const handleNav = (href: string) => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <footer className="bg-white dark:bg-[#08030f] border-t border-gray-100 dark:border-[#261547]">
+    <footer style={{ background: "var(--bg-white)", borderTop: "1px solid var(--bd-100)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
 
           {/* Logo */}
-          <button
-            onClick={scrollToTop}
-            className="flex flex-col leading-none group cursor-pointer bg-transparent border-none"
-          >
-            <span className="dancing-script text-[1.6rem] font-bold text-gray-900 dark:text-[#ede9ff] group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-              Taiyaba
-            </span>
-            <span className="text-[0.42rem] tracking-[0.32em] text-gray-400 dark:text-[#6b5f8c] uppercase font-semibold mt-[-3px]">
-              STUDIO
-            </span>
+          <button onClick={scrollToTop} className="flex flex-col leading-none group cursor-pointer bg-transparent border-none">
+            <span className="dancing-script text-[1.6rem] font-bold group-hover:text-purple-600 transition-colors"
+                  style={{ color: "var(--fg-900)" }}>Taiyaba</span>
+            <span className="text-[0.42rem] tracking-[0.32em] uppercase font-semibold mt-[-3px]"
+                  style={{ color: "var(--fg-400)" }}>STUDIO</span>
           </button>
 
           {/* Nav Links */}
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             {navLinks.map((link) => (
-              <button
-                key={link.name}
-                onClick={() => handleNav(link.href)}
-                className="text-sm text-gray-500 dark:text-[#9d8fc4] hover:text-purple-600 dark:hover:text-purple-400 transition-colors cursor-pointer bg-transparent border-none"
-              >
+              <button key={link.name} onClick={() => handleNav(link.href)}
+                className="text-sm hover:text-purple-600 transition-colors cursor-pointer bg-transparent border-none"
+                style={{ color: "var(--fg-500)" }}>
                 {link.name}
               </button>
             ))}
@@ -102,44 +92,32 @@ export default function Footer() {
           {/* Social + Scroll-to-top */}
           <div className="flex items-center gap-2">
             {socialLinks.map(({ label, href, Comp }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="w-9 h-9 rounded-full border border-gray-200 dark:border-[#261547] flex items-center justify-center text-gray-500 dark:text-[#9d8fc4] hover:text-purple-600 dark:hover:text-purple-400 hover:border-purple-200 dark:hover:border-purple-600 hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-all"
-              >
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+                className="w-9 h-9 rounded-full flex items-center justify-center hover:text-purple-600 hover:border-purple-300 hover:bg-purple-50 transition-all"
+                style={{ border: "1px solid var(--bd-200)", color: "var(--fg-500)" }}>
                 <Comp />
               </a>
             ))}
 
-            {/* Scroll to top */}
             <motion.button
               animate={showTop ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.7 }}
               transition={{ duration: 0.25 }}
               onClick={scrollToTop}
-              className="w-9 h-9 rounded-full bg-purple-600 flex items-center justify-center text-white hover:bg-purple-700 transition-colors ml-1 cursor-pointer shadow-md shadow-purple-200 dark:shadow-purple-900/50"
-              aria-label="Scroll to top"
-            >
+              className="w-9 h-9 rounded-full bg-purple-600 flex items-center justify-center text-white hover:bg-purple-700 transition-colors ml-1 cursor-pointer shadow-md"
+              aria-label="Scroll to top">
               <ArrowUp size={15} />
             </motion.button>
           </div>
         </div>
 
         {/* Copyright */}
-        <div className="mt-7 pt-6 border-t border-gray-100 dark:border-[#261547] flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-xs text-gray-400 dark:text-[#6b5f8c]">
-            © 2024 Taiyaba Studio. All rights reserved.
-          </p>
-          <p className="text-xs text-gray-400 dark:text-[#6b5f8c]">
-            <a href="mailto:staiyaba3@gmail.com" className="hover:text-purple-500 dark:hover:text-purple-400 transition-colors">
-              staiyaba3@gmail.com
-            </a>
+        <div className="mt-7 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2"
+             style={{ borderTop: "1px solid var(--bd-100)" }}>
+          <p className="text-xs" style={{ color: "var(--fg-400)" }}>© 2024 Taiyaba Studio. All rights reserved.</p>
+          <p className="text-xs" style={{ color: "var(--fg-400)" }}>
+            <a href="mailto:staiyaba3@gmail.com" className="hover:text-purple-500 transition-colors">staiyaba3@gmail.com</a>
             {" · "}
-            <a href="tel:+916389578317" className="hover:text-purple-500 dark:hover:text-purple-400 transition-colors">
-              +91 63895 78317
-            </a>
+            <a href="tel:+916389578317" className="hover:text-purple-500 transition-colors">+91 63895 78317</a>
           </p>
         </div>
       </div>

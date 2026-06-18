@@ -12,6 +12,7 @@
   --bg-alt:    #fafafa;
   --bg-card:   #ffffff;
   --bg-icon:   #f5f3ff;
+  --icon-bg:   #f5f3ff;
   --bg-nav:    rgba(255, 255, 255, 0.96);
 
   /* Text */
@@ -41,6 +42,7 @@
   --bg-alt:    #0e0620;
   --bg-card:   #140b26;
   --bg-icon:   rgba(124, 58, 237, 0.18);
+  --icon-bg:   rgba(124, 58, 237, 0.18);
   --bg-nav:    rgba(8, 3, 15, 0.96);
 
   --fg-900: #ede9ff;

@@ -1,26 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap');
+
 @import "tailwindcss";
 
+/* ══════════════════════════════════════════════════
+   LIGHT theme tokens  (default)
+══════════════════════════════════════════════════ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Backgrounds */
+  --bg-page:   #fafafa;
+  --bg-white:  #ffffff;
+  --bg-alt:    #fafafa;
+  --bg-card:   #ffffff;
+  --bg-icon:   #f5f3ff;
+  --bg-nav:    rgba(255, 255, 255, 0.96);
+
+  /* Text */
+  --fg-900: #111827;
+  --fg-800: #1f2937;
+  --fg-700: #374151;
+  --fg-600: #4b5563;
+  --fg-500: #6b7280;
+  --fg-400: #9ca3af;
+
+  /* Borders / dividers */
+  --bd-100: #f3f4f6;
+  --bd-200: #e5e7eb;
+
+  /* Misc */
+  --hero-grad: linear-gradient(150deg, #f0ebff 0%, #f7f4ff 35%, #fafafa 65%);
+  --dot-col:   #c4b5fd;
+  --hover-bg:  #faf5ff;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* ══════════════════════════════════════════════════
+   DARK theme tokens
+══════════════════════════════════════════════════ */
+.dark {
+  --bg-page:   #08030f;
+  --bg-white:  #08030f;
+  --bg-alt:    #0e0620;
+  --bg-card:   #140b26;
+  --bg-icon:   rgba(124, 58, 237, 0.18);
+  --bg-nav:    rgba(8, 3, 15, 0.96);
+
+  --fg-900: #ede9ff;
+  --fg-800: #d4c9f0;
+  --fg-700: #c3b4e0;
+  --fg-600: #b0a0d0;
+  --fg-500: #9d8fc4;
+  --fg-400: #6b5f8c;
+
+  --bd-100: #261547;
+  --bd-200: #261547;
+
+  --hero-grad: linear-gradient(150deg, #1c0840 0%, #130622 35%, #08030f 65%);
+  --dot-col:   #2e145e;
+  --hover-bg:  rgba(124, 58, 237, 0.15);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ══════════════════════════════════════════════════
+   Base
+══════════════════════════════════════════════════ */
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-page);
+  color: var(--fg-900);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-alt); }
+::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 10px; }
+
+.dancing-script { font-family: 'Dancing Script', cursive; }
+
+/* ══════════════════════════════════════════════════
+   Animations
+══════════════════════════════════════════════════ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-12px); }
+}
+.float-anim { animation: float 4s ease-in-out infinite; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(1.4); }
+}
+.pulse-dot { animation: pulse-dot 1.8s ease-in-out infinite; }
+
+/* ══════════════════════════════════════════════════
+   Helpers
+══════════════════════════════════════════════════ */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
